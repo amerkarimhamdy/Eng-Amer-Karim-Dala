@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim — دالة | راسم دوال على سبورة</title>
+<style>
+  :root{--bg:#0c1013;--panel:#121a1f;--line:#25323b;--gold:#7fe0c0;--ink:#eef4f2;--dim:#93a7b1}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0c1013;color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#0f161bf2;position:sticky;top:0;z-index:9;flex-wrap:wrap}
+  header h1{margin:0;font-size:18px}
+  header .sub{font-size:12px;color:var(--dim)}
+  nav a{color:var(--gold);text-decoration:none;margin-inline-start:14px;font-size:14px;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav a:hover,nav a:focus{border-color:var(--gold)}
+  main{max-width:1100px;margin:0 auto;padding:14px}
+  section{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  section h2{margin:0 0 12px;font-size:16px;color:var(--gold)}
+  #stage{padding:0;overflow:hidden;background:#080b0d}
+  canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+  .hud{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:#0f161b}
+  .chip{font-size:13px;padding:6px 10px;border:1px solid #2b3a45;border-radius:999px;background:#141d23}
+  .chip b{color:var(--gold)}
+  .row{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:#0f161b;flex-wrap:wrap;align-items:center}
+  input[type=text]{flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid #2b3a45;background:#141d23;color:var(--ink);font:16px monospace;direction:ltr}
+  button{font:inherit;padding:9px 16px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+  button:hover{background:#18262b}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;font-variant-numeric:tabular-nums}
+  th{color:var(--dim);font-weight:600}
+  #logList{list-style:none;margin:0;padding:0;font-size:14px}
+  #logList li{padding:8px 0;border-bottom:1px dashed var(--line);color:#dbe8e4}
+  .hint{font-size:13px;color:var(--dim);margin:8px 0 0;line-height:1.7}
+  footer{text-align:center;color:#5d7079;font-size:12px;padding:18px}
+  @media(max-width:640px){header h1{font-size:16px}nav a{margin-inline-start:8px;font-size:13px}section{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Eng Amer Karim</h1>
+    <div class="sub">دالة — راسم دوال على سبورة</div>
+  </div>
+  <nav>
+    <a href="#stage">السبورة</a>
+    <a href="#table-sec">الجدول</a>
+    <a href="#log-sec">السجل</a>
+    <a href="#about-sec">عن الموقع</a>
+  </nav>
+</header>
+<main>
+  <section id="stage">
+    <canvas id="scene" width="1040" height="600"></canvas>
+    <div class="hud">
+      <span class="chip">الدالة: <b id="hudFn">sin(x)</b></span>
+      <span class="chip">x = <b id="hudX">0.00</b></span>
+      <span class="chip">f(x) = <b id="hudF">0.00</b></span>
+      <span class="chip">الميل f'(x) = <b id="hudD">1.00</b></span>
+    </div>
+    <div class="row">
+      <input id="fn" type="text" value="sin(x)" spellcheck="false" aria-label="الدالة">
+      <button id="btnDraw">ارسم</button>
+      <button id="btnTrace">تتبّع تلقائي</button>
+      <button id="btnClear">امسح السبورة</button>
+    </div>
+  </section>
+
+  <section id="table-sec">
+    <h2>جدول القيم</h2>
+    <table id="valTable">
+      <thead><tr><th>x</th><th>f(x)</th><th>f'(x)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">الميل محسوب عدديًا من الدالة نفسها (فرق مركزي صغير جدًا)، فمش قيمة محفوظة — لو غيّرت الدالة بيتغيّر فورًا.</p>
+  </section>
+
+  <section id="log-sec">
+    <h2>السجل</h2>
+    <ul id="logList"><li>السبورة فيها sin(x) — اسحب على المنحنى أو اكتب دالة تانية.</li></ul>
+  </section>
+
+  <section id="about-sec">
+    <h2>عن الموقع</h2>
+    <p>سبورة رياضيات في فصل بالليل: تكتب أي دالة (sin، cos، sqrt، abs، log، exp، ^، |x|) فيترسم المنحنى بالطباشير على محورين حقيقيين. تسحب النقطة على المنحنى فيظهر المماس عندها والميل، والجدول بيتحدّث، وكل سحب بيتسجل.</p>
+    <p class="hint">عمل: Eng Amer Karim</p>
+  </section>
+</main>
+<footer>Eng Amer Karim — دالة</footer>
+<script>
+(function(){
+  "use strict";
+  var cv=document.getElementById("scene"), ctx=cv.getContext("2d");
+  var W=cv.width, H=cv.height;
+  var S={expr:"sin(x)", x0:0, fx:0, slope:1, tracing:false, autoTrace:false, logRows:0, drawn:0, points:0};
+  var board={x:W*0.07, y:H*0.10, w:W*0.86, h:H*0.62};
+  var XMIN=-6.5, XMAX=6.5, YMIN=-3.2, YMAX=3.2;
+  var t0=performance.now(), ac=null;
+  function audio(){ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=null; } } return ac; }
+  function chalk(){
+    var a=audio(); if(!a) return;
+    var o=a.createOscillator(), g=a.createGain();
+    o.type="triangle"; o.frequency.value=1400+Math.random()*700;
+    g.gain.value=0.015; o.connect(g); g.connect(a.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+0.06);
+    o.stop(a.currentTime+0.07);
+  }
+  // safe-ish evaluator: only known tokens
+  var ALLOWED=/^[0-9xX+\-*/().,^ ]*(sin|cos|tan|asin|acos|atan|sqrt|abs|log|exp|ln|pow|pi|PI|e)*[0-9xX+\-*/().,^ sin cos tan asin acos atan sqrt abs log exp ln pow pi PI e]*$/;
+  function compile(src){
+    var s=src.replace(/\^/g,"**").replace(/\bln\(/g,"log(").replace(/\bpi\b/gi,"PI");
+    if(!/^[0-9xX+\-*/()., **a-zA-Z_]*$/.test(s)) throw new Error("حروف غير مسموحة");
+    if(/[a-zA-Z_]{2,}/.test(s.replace(/sin|cos|tan|asin|acos|atan|sqrt|abs|log|exp|pow|PI|Math|function|return/g,""))) throw new Error("دالة غير معروفة");
+    var f=new Function("x","with(Math){return ("+s+");}");
+    var test=f(0.37);
+    if(typeof test!=="number"||isNaN(test)) throw new Error("الدالة مش بترجع رقم");
+    return f;
+  }
+  var F=compile(S.expr);
+  function px(x){ return board.x+((x-XMIN)/(XMAX-XMIN))*board.w; }
+  function py(y){ return board.y+board.h-((y-YMIN)/(YMAX-YMIN))*board.h; }
+  function ux(p){ return XMIN+((p-board.x)/board.w)*(XMAX-XMIN); }
+  function slopeAt(f,x){
+    var h=1e-4;
+    return (f(x+h)-f(x-h))/(2*h);
+  }
+  function drawRoom(){
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#141c22"); g.addColorStop(1,"#0d1418");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // floor
+    ctx.fillStyle="#1b242b"; ctx.fillRect(0,H*0.82,W,H*0.18);
+    ctx.strokeStyle="rgba(0,0,0,.3)"; ctx.lineWidth=2;
+    for(var i=0;i<9;i++){ var x=i*(W/8); ctx.beginPath(); ctx.moveTo(x,H*0.82); ctx.lineTo(x-W*0.05,H); ctx.stroke(); }
+    // window
+    ctx.fillStyle="#0a1420"; ctx.fillRect(W*0.80,H*0.06,W*0.14,H*0.28);
+    ctx.strokeStyle="#2b3a45"; ctx.lineWidth=4; ctx.strokeRect(W*0.80,H*0.06,W*0.14,H*0.28);
+    ctx.fillStyle="rgba(240,240,210,.8)"; ctx.beginPath(); ctx.arc(W*0.885,H*0.12,6,0,7); ctx.fill();
+    // board frame
+    ctx.fillStyle="#5b432a"; ctx.fillRect(board.x-14,board.y-14,board.w+28,board.h+28);
+    ctx.fillStyle="#12362c"; ctx.fillRect(board.x,board.y,board.w,board.h);
+    // chalk tray
+    ctx.fillStyle="#6d5232"; ctx.fillRect(board.x-14,board.y+board.h+14,board.w+28,12);
+    ctx.fillStyle="#e8e2d0"; ctx.fillRect(board.x+30,board.y+board.h+16,44,6);
+    ctx.fillStyle="#d9b6c6"; ctx.fillRect(board.x+84,board.y+board.h+16,22,6);
+  }
+  function drawGrid(){
+    ctx.save();
+    ctx.strokeStyle="rgba(190,235,220,.18)"; ctx.lineWidth=1;
+    for(var gx=Math.ceil(XMIN);gx<=Math.floor(XMAX);gx++){
+      ctx.beginPath(); ctx.moveTo(px(gx),board.y); ctx.lineTo(px(gx),board.y+board.h); ctx.stroke();
+    }
+    for(var gy=Math.ceil(YMIN);gy<=Math.floor(YMAX);gy++){
+      ctx.beginPath(); ctx.moveTo(board.x,py(gy)); ctx.lineTo(board.x+board.w,py(gy)); ctx.stroke();
+    }
+    ctx.strokeStyle="rgba(215,245,235,.55)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(px(0),board.y); ctx.lineTo(px(0),board.y+board.h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(board.x,py(0)); ctx.lineTo(board.x+board.w,py(0)); ctx.stroke();
+    ctx.fillStyle="rgba(215,245,235,.7)"; ctx.font="13px monospace"; ctx.textAlign="center"; ctx.direction="ltr";
+    for(var lx=Math.ceil(XMIN);lx<=Math.floor(XMAX);lx++){ if(lx===0) continue; ctx.fillText(String(lx),px(lx),py(0)+16); }
+    ctx.restore();
+  }
+  function drawCurve(){
+    ctx.save();
+    ctx.strokeStyle="rgba(255,255,250,.92)"; ctx.lineWidth=3; ctx.lineJoin="round";
+    ctx.beginPath();
+    var started=false, pts=0;
+    for(var i=0;i<=board.w;i+=1){
+      var x=ux(board.x+i);
+      var y;
+      try{ y=F(x); }catch(e){ y=NaN; }
+      if(!isFinite(y)||Math.abs(y)>50){ started=false; continue; }
+      var sx=board.x+i, sy=py(y);
+      if(sy<board.y-2||sy>board.y+board.h+2){ started=false; continue; }
+      if(!started){ ctx.moveTo(sx,sy); started=true; } else ctx.lineTo(sx,sy);
+      pts++;
+    }
+    ctx.stroke();
+    S.points=pts;
+    ctx.restore();
+  }
+  function drawTangent(){
+    var x=S.x0, y=S.fx, m=S.slope;
+    var span=1.6;
+    ctx.save();
+    ctx.strokeStyle="rgba(127,224,192,.95)"; ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(px(x-span),py(y-m*span));
+    ctx.lineTo(px(x+span),py(y+m*span));
+    ctx.stroke();
+    // point
+    ctx.fillStyle="#ffe9a8"; ctx.beginPath(); ctx.arc(px(x),py(y),7,0,7); ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.4)"; ctx.lineWidth=2; ctx.stroke();
+    // label
+    ctx.fillStyle="rgba(255,233,168,.95)"; ctx.font="15px monospace"; ctx.textAlign="left"; ctx.direction="ltr";
+    ctx.fillText("("+x.toFixed(2)+", "+y.toFixed(2)+")", px(x)+12, py(y)-12);
+    ctx.fillStyle="rgba(127,224,192,.95)";
+    ctx.fillText("f'="+m.toFixed(2), px(x)+12, py(y)+8);
+    ctx.restore();
+  }
+  function drawBoardText(){
+    ctx.save();
+    ctx.fillStyle="rgba(235,245,240,.85)"; ctx.font="22px monospace"; ctx.textAlign="left"; ctx.direction="ltr";
+    ctx.fillText("f(x) = "+S.expr, board.x+18, board.y+32);
+    ctx.fillStyle="rgba(235,245,240,.5)"; ctx.font="15px monospace";
+    ctx.fillText("اسحب النقطة على المنحنى", board.x+board.w-230, board.y+32);
+    ctx.restore();
+  }
+  function drawScene(){
+    try{
+      ctx.clearRect(0,0,W,H);
+      drawRoom(); drawGrid(); drawCurve(); drawTangent(); drawBoardText();
+    }catch(e){ if(window.console) console.error(e); }
+  }
+  function hud(){
+    document.getElementById("hudFn").textContent=S.expr;
+    document.getElementById("hudX").textContent=S.x0.toFixed(2);
+    document.getElementById("hudF").textContent=S.fx.toFixed(3);
+    document.getElementById("hudD").textContent=S.slope.toFixed(3);
+  }
+  function table(){
+    var tb=document.querySelector("#valTable tbody");
+    var xs=[-3,-2,-1,0,1,2,3], rows="";
+    for(var i=0;i<xs.length;i++){
+      var x=xs[i], y, m;
+      try{ y=F(x); m=slopeAt(F,x); }catch(e){ y=NaN; m=NaN; }
+      rows+="<tr><td>"+x+"</td><td>"+(isFinite(y)?y.toFixed(4):"—")+"</td><td>"+(isFinite(m)?m.toFixed(4):"—")+"</td></tr>";
+    }
+    tb.innerHTML=rows;
+  }
+  function logRow(txt){
+    var ul=document.getElementById("logList");
+    if(S.logRows===0) ul.innerHTML="";
+    var li=document.createElement("li"); li.textContent=txt;
+    ul.insertBefore(li,ul.firstChild); S.logRows++;
+  }
+  function setX(x){
+    S.x0=Math.max(XMIN,Math.min(XMAX,x));
+    try{ S.fx=F(S.x0); S.slope=slopeAt(F,S.x0); }catch(e){ S.fx=NaN; S.slope=NaN; }
+    hud();
+  }
+  function pointer(e){
+    var r=cv.getBoundingClientRect();
+    var cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    var cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*(W/r.width), y:cy*(H/r.height)};
+  }
+  var dragging=false;
+  function down(e){ dragging=true; chalk(); move(e); if(e.cancelable) e.preventDefault(); }
+  function move(e){
+    if(!dragging) return;
+    var p=pointer(e);
+    setX(ux(p.x));
+    if(e.cancelable) e.preventDefault();
+  }
+  function up(){
+    if(!dragging) return;
+    dragging=false;
+    logRow("سحبت على x = "+S.x0.toFixed(2)+" — f(x) = "+(isFinite(S.fx)?S.fx.toFixed(3):"—")+"، الميل = "+(isFinite(S.slope)?S.slope.toFixed(3):"—"));
+    chalk();
+  }
+  cv.addEventListener("mousedown",down); window.addEventListener("mousemove",move); window.addEventListener("mouseup",up);
+  cv.addEventListener("touchstart",down,{passive:false}); cv.addEventListener("touchmove",move,{passive:false}); window.addEventListener("touchend",up);
+  document.getElementById("btnDraw").addEventListener("click",function(){
+    var v=document.getElementById("fn").value.trim();
+    if(!v){ logRow("اكتب دالة الأول."); return; }
+    try{
+      var f=compile(v);
+      F=f; S.expr=v; S.drawn++;
+      setX(S.x0); table();
+      logRow("رسمت f(x) = "+v+" — "+(S.points||0)+" نقطة على السبورة");
+      chalk();
+    }catch(err){
+      logRow("الدالة دي مش مفهومة: "+err.message);
+    }
+  });
+  document.getElementById("btnTrace").addEventListener("click",function(){
+    S.autoTrace=!S.autoTrace;
+    document.getElementById("btnTrace").textContent=S.autoTrace?"وقّف التتبّع":"تتبّع تلقائي";
+    logRow(S.autoTrace?"التتبّع التلقائي شغّال":"وقفت التتبّع");
+  });
+  document.getElementById("btnClear").addEventListener("click",function(){
+    S.x0=0; setX(0); table(); logRow("مسحت السبورة ورجعت لـ x = 0"); chalk();
+  });
+  document.getElementById("fn").addEventListener("keydown",function(e){ if(e.key==="Enter") document.getElementById("btnDraw").click(); });
+  window.addEventListener("error",function(e){ if(window.console) console.error("err",e.message); });
+  window.__dala={state:function(){
+    return {expr:S.expr,x:S.x0,fx:S.fx,slope:S.slope,points:S.points,logRows:S.logRows,
+            tableRows:document.querySelectorAll("#valTable tbody tr").length,autoTrace:S.autoTrace};
+  }};
+  function loop(){
+    if(S.autoTrace){
+      var tt=(performance.now()-t0)/1000;
+      setX(Math.sin(tt*0.9)*6);
+    }
+    drawScene(); requestAnimationFrame(loop);
+  }
+  hud(); table(); loop();
+})();
+</script>
+</body>
+</html>
